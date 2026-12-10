@@ -3,427 +3,629 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio-Houysang</title>
+    <title>GUOV Houysang | Portfolio</title>
+    <meta name="description" content="GUOV Houysang — Computer Engineering student at ITC, web developer and UI/UX designer based in Phnom Penh.">
+    <script>
+        // Apply saved / system theme before paint to avoid a flash
+        (function () {
+            let theme = null;
+            try { theme = localStorage.getItem("theme"); } catch (e) {}
+            if (!theme) theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.classList.add("js");
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <nav>
+<a href="#main" class="skip-link">Skip to content</a>
 
-        <div class="nav-left">
-            <div class="hamburger" onclick="toggleMenu()">☰</div>
-            <a href="#hero" class="logo">My Portfolio</a>
-        </div>
+<header class="site-header">
+    <nav class="nav" aria-label="Main">
+        <a href="#hero" class="logo">Houysang<span>.</span></a>
 
-        <ul id="nav-menu">
-            <li><a href="#hero">Home</a></li>
+        <ul id="nav-menu" class="nav-menu">
             <li><a href="#about">About</a></li>
             <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <button id="theme-toggle" class="theme-btn">🌙</button>
-
+        <div class="nav-actions">
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            </button>
+            <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
     </nav>
 </header>
 
+<main id="main">
+
 <!-- HERO -->
-<section id="hero">
-    <div class="hero-container">
+<section id="hero" class="hero">
+    <div class="container hero-grid">
 
         <div class="hero-text">
-            <h1>Hi, I'm GUOV Houysang</h1>
-            <h2>Web Developer | UX/UI Designer</h2>
-
-            <p>
-                Fourth-year Computer Engineering student at the Institute of Technology of Cambodia (ITC), 
-                passionate about web development, UI/UX design, 
-                and creating user-friendly web applications and continuously learning new technologies.
-
+            <p class="eyebrow">Computer Engineering Student · ITC</p>
+            <h1>Hi, I'm Houysang.<br>A <em>Web Developer</em> &amp; UI/UX Designer.</h1>
+            <p class="hero-lead">
+                Fifth-year Computer Engineering student at the Institute of Technology of Cambodia,
+                focused on web development and UI/UX design — creating clean, user-friendly
+                applications and always learning something new.
             </p>
 
-            <a href="#projects" class="btn">View Projects</a>
-            <a href="#contact" class="btn secondary">Contact Me</a>
+            <div class="hero-actions">
+                <a href="#projects" class="btn">View Projects
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            </div>
+
+            <ul class="hero-meta">
+                <li><span>Based in</span>Phnom Penh, Cambodia</li>
+                <li><span>Focus</span>Web Development · UI/UX</li>
+            </ul>
         </div>
 
         <div class="hero-image">
-            <img src="image/profile.jpg" alt="Profile Photo">
+            <img src="image/profile.jpg" alt="Portrait of GUOV Houysang" width="380" height="460">
         </div>
 
     </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about">
-    <h2>About Me</h2>
-    <p>
-        I am a fourth-year Information and Communication Engineering student at the Institute of Technology of Cambodia (ITC) with an interest in web development. 
-        Through academic and personal projects, I have learned to build responsive web applications using HTML, CSS, JavaScript, Vue.js, Nest.js, Java, Spring Boot, and MySQL. 
-        I enjoy creating user-friendly websites and learning new technologies to improve my development skills.
-    </p>
+<section id="about" class="section">
+    <div class="container about-grid">
+        <div class="section-head reveal">
+            <p class="section-label">01 — About</p>
+            <h2>A developer with a <em>designer's</em> eye.</h2>
+        </div>
+
+        <div class="about-body reveal">
+            <p>
+                I am a fifth-year Information and Communication Engineering student at the Institute of
+                Technology of Cambodia (ITC) with a strong interest in web development. Through academic and
+                personal projects, I have learned to build responsive web applications using HTML, CSS,
+                JavaScript, Vue.js, NestJS, Java, Spring Boot, and MySQL. During my internship at SAAT R&amp;D Center,
+                I worked with React.js and TypeScript on real products used by a team.
+            </p>
+            <p>
+                I enjoy creating user-friendly websites and learning new technologies to keep improving
+                my development skills.
+            </p>
+
+            <dl class="stats">
+                <div><dt>5th</dt><dd>Year at ITC</dd></div>
+                <div><dt>9</dt><dd>Featured projects</dd></div>
+                <div><dt>18</dt><dd>Tools &amp; technologies</dd></div>
+            </dl>
+        </div>
+    </div>
 </section>
 
 <!-- EDUCATION -->
-<section id="education">
-    <h2>Education</h2>
+<section id="education" class="section section-alt">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-label">02 — Education</p>
+            <h2>Where I'm learning.</h2>
+        </div>
 
-    <div class="education-card">
-        <h3>Bachelor of Engineering in Information and Communication Engineering</h3> 
-        <p>Institute of Technology of Cambodia (ITC) | 2022 – Present</p> 
-        <p>Fourth-year student developing knowledge and skills in web development, database systems, algorithms, and network design.</p>
-
-        <h3>General English Program (GEP 9B)</h3> 
-        <p>Australian Centre for Education (ACE) | 2023 – Present</p> 
-        <p>Improving academic English skills: reading, writing, speaking, and listening.</p>
-        
+        <ol class="timeline">
+            <li class="timeline-item reveal">
+                <span class="timeline-date">2022 — Present</span>
+                <div>
+                    <h3>Bachelor of Engineering in Information and Communication Engineering</h3>
+                    <p class="timeline-place">Institute of Technology of Cambodia (ITC)</p>
+                    <p>Developing knowledge and skills in web development, database systems, algorithms, and network design.</p>
+                </div>
+            </li>
+            <li class="timeline-item reveal">
+                <span class="timeline-date">2023 — Present</span>
+                <div>
+                    <h3>General English Program (GEP 10)</h3>
+                    <p class="timeline-place">Australian Centre for Education (ACE)</p>
+                    <p>Improving academic English skills: reading, writing, speaking, and listening.</p>
+                </div>
+            </li>
+        </ol>
     </div>
 </section>
 
-<!-- SKILLS (NESTED BOXES + ICONS) -->
-<section id="skills">
-    <h2>Technical Skills</h2>
-
-    <div class="skills-grid">
-
-        <!-- FRONTEND -->
-        <div class="skills-box">
-            <h3>Frontend</h3>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg">
-                <span>HTML</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg">
-                <span>CSS</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
-                <span>JavaScript</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg">
-                <span>Vue.js</span>
-            </div>
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-label">03 — Experience</p>
+            <h2>Where I've <em>worked.</em></h2>
         </div>
 
-        <!-- BACKEND -->
-        <div class="skills-box">
-            <h3>Backend</h3>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg">
-                <span>Java</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg">
-                <span>Spring Boot</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg">
-                <span>MySQL</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/6132/6132222.png">
-                <span>C++</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg">
-                <span>NestJS</span>
-            </div>
-        </div>
-
-        <!-- DESIGN -->
-        <div class="skills-box">
-            <h3>Design</h3>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg">
-                <span>Figma</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Canva">
-                <span>Canva</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
-                <span>UI/UX</span>
-            </div>
-        </div>
-
-        <!-- TOOLS -->
-        <div class="skills-box">
-            <h3>Tools</h3>
-
-            <div class="skill-item">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg">
-                <span>Git</span>
-            </div>
-
-            <div class="github-icon">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
-                <span>GitHub</span>
-            </div>
-
-            <div class="skill-item">
-                <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png">
-                <span>Flutter</span>
-                <small>Basic</small>
-            </div>
-        </div>
-
+        <ol class="timeline">
+            <li class="timeline-item reveal">
+                <span class="timeline-date">Jul — Sep 2026</span>
+                <div>
+                    <h3>Web Developer Intern</h3>
+                    <p class="timeline-place">SAAT R&amp;D Center · Phnom Penh, Cambodia</p>
+                    <ul class="exp-list">
+                        <li>Contributed to the development of the SAAT Water web application using React.js and TypeScript.</li>
+                        <li>Developed and maintained responsive frontend components for different screen sizes.</li>
+                        <li>Integrated frontend features with backend REST APIs.</li>
+                        <li>Worked on product and category data integration for the SAAT Water platform.</li>
+                        <li>Contributed to CMS platform development for SAAT Water and SAAT Wash.</li>
+                        <li>Collaborated with team members during development, testing, and implementation.</li>
+                    </ul>
+                    <ul class="tags"><li>React.js</li><li>TypeScript</li><li>REST API</li><li>Responsive Design</li><li>CMS</li></ul>
+                </div>
+            </li>
+        </ol>
     </div>
 </section>
 
-<!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox" onclick="outsideClick(event)">
-    <span class="close-btn" onclick="closeLightbox()">✖</span>
-    <button class="nav-btn prev" onclick="prevImage(event)">❮</button>
-    <img id="lightbox-img">
-    <button class="nav-btn next" onclick="nextImage(event)">❯</button>
+<!-- SKILLS -->
+<section id="skills" class="section section-alt">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="section-label">04 — Skills</p>
+            <h2>What I work with.</h2>
+        </div>
 
-</div>
+        <div class="skills-grid">
+            <div class="skills-card reveal">
+                <h3>Frontend</h3>
+                <ul class="chips">
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" loading="lazy">HTML</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" loading="lazy">CSS</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="" loading="lazy">Vue.js</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="" loading="lazy">React.js</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="" loading="lazy">TypeScript</li>
+                </ul>
+            </div>
+
+            <div class="skills-card reveal">
+                <h3>Backend</h3>
+                <ul class="chips">
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" loading="lazy">Java</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="" loading="lazy">Spring Boot</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" alt="" loading="lazy">NestJS</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" loading="lazy">MySQL</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy">C++</li>
+                </ul>
+            </div>
+
+            <div class="skills-card reveal">
+                <h3>Design</h3>
+                <ul class="chips">
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" loading="lazy">Figma</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="" loading="lazy">Canva</li>
+                    <li><span class="chip-dot" aria-hidden="true"></span>UI/UX Design</li>
+                </ul>
+            </div>
+
+            <div class="skills-card reveal">
+                <h3>Tools</h3>
+                <ul class="chips">
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" loading="lazy">Git</li>
+                    <li><img class="invert-dark" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" loading="lazy">GitHub</li>
+                    <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" loading="lazy">Flutter</li>
+                    <li><img class="invert-dark" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg" alt="" loading="lazy">AWS (Basic)</li>
+                </ul>
+            </div>
+
+            <div class="skills-card skills-card-wide reveal">
+                <h3>Languages</h3>
+                <ul class="chips">
+                    <li><span class="chip-dot" aria-hidden="true"></span>Khmer (Native)</li>
+                    <li><span class="chip-dot" aria-hidden="true"></span>English (Intermediate)</li>
+                    <li><span class="chip-dot" aria-hidden="true"></span>Chinese (Basic)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- PROJECTS -->
-<section id="projects">
-    <h2>Projects</h2>
-
-    <!-- 1. Material Exchange Platform -->
-    <div class="project">
-
-        <h3>Material Exchange Platform</h3>
-        <p>Vue.js + NestJS</p>
-        <p class="project-type team">Team Project</p>
-
-        <!-- MAIN IMAGE -->
-        <div class="project-main">
-            <img src="image/xchange-home.png" onclick="openLightbox(this)">
+<section id="projects" class="section">
+    <div class="container">
+        <div class="section-head section-head-row reveal">
+            <div>
+                <p class="section-label">05 — Projects</p>
+                <h2>Selected work.</h2>
+            </div>
+            <div class="filters" role="group" aria-label="Filter projects">
+                <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter" type="button" data-filter="company" aria-pressed="false">Company</button>
+                <button class="filter" type="button" data-filter="team" aria-pressed="false">Team</button>
+                <button class="filter" type="button" data-filter="individual" aria-pressed="false">Individual</button>
+            </div>
         </div>
 
-        <!-- PREVIEW IMAGES (ONLY 2) -->
-        <div class="project-preview">
-            <img src="image/xchange-product.png" onclick="openLightbox(this)">
-            <img src="image/xchange-admin.png" onclick="openLightbox(this)">
+        <div class="projects-grid">
+
+            <!-- 1. SAAT Water (internship) -->
+            <article class="project reveal" data-type="company">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open SAAT Water screenshots">
+                        <img src="image/saat-home.png" alt="SAAT Water home page" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View products page"><img src="image/saat-products.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View product details"><img src="image/saat-product-detail.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 6 screenshots"><img src="image/saat-inquiry.png" alt="" loading="lazy"><span>+3</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>SAAT Water</h3>
+                        <span class="badge badge-company">Company</span>
+                    </div>
+                    <p>Web application and CMS for SAAT Water, built during my internship at SAAT R&amp;D Center. I developed responsive frontend components and connected product and category data to backend REST APIs. I also contributed to the CMS for SAAT Wash.</p>
+                    <ul class="tags"><li>React.js</li><li>TypeScript</li><li>REST API</li><li>CMS</li></ul>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/saat-home.png" alt="Home page">
+                    <img src="image/saat-products.png" alt="Products page">
+                    <img src="image/saat-product-detail.png" alt="Product details">
+                    <img src="image/saat-inquiry.png" alt="Product inquiry form">
+                    <img src="image/saat-order-preview.png" alt="Order preview">
+                    <img src="image/saat-about.png" alt="About page">
+                </div>
+            </article>
+
+            <!-- 2. Rean Lek Khmer (final year project, in progress) -->
+            <article class="project reveal" data-type="team">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open Rean Lek Khmer screenshots">
+                        <img src="image/rean-home.png" alt="Rean Lek Khmer home page" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View numeral tracing with AI"><img src="image/rean-tracing.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View math game"><img src="image/rean-math-game.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 8 screenshots"><img src="image/rean-converter.png" alt="" loading="lazy"><span>+5</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Rean Lek Khmer</h3>
+                        <span class="badge">Team</span>
+                    </div>
+                    <p class="project-status">In progress · Final year project, 2026–2027</p>
+                    <p>A bilingual Khmer–English web app that teaches the Khmer number system through play. Learners trace numerals on screen or write them in the air in front of a webcam, and a neural network running in the browser recognizes the digit. It also includes counting lessons, a hand-gesture math game, a number converter with Khmer pronunciation, and a library of short history articles.</p>
+                    <ul class="tags"><li>React.js</li><li>Machine Learning</li><li>Computer Vision</li></ul>
+                    <div class="project-links">
+                        <a href="https://reanlekkhmer.ai.studio" target="_blank" rel="noopener" class="link">View live site ↗</a>
+                    </div>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/rean-home.png" alt="Home page">
+                    <img src="image/rean-tracing.png" alt="Numeral tracing with AI check">
+                    <img src="image/rean-math-game.png" alt="Addition and subtraction game">
+                    <img src="image/rean-converter.png" alt="AI handwriting check and number converter">
+                    <img src="image/rean-counting.png" alt="Counting and reading hub">
+                    <img src="image/rean-lesson.png" alt="Counting lesson 0–20">
+                    <img src="image/rean-compose.png" alt="Compose a number exercise">
+                    <img src="image/rean-library.png" alt="Khmer numerals library">
+                </div>
+            </article>
+
+            <!-- 3. Material Exchange Platform -->
+            <article class="project reveal" data-type="team">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open Material Exchange Platform screenshots">
+                        <img src="image/xchange-home.png" alt="Material Exchange Platform home page" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View product page"><img src="image/xchange-product.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View admin dashboard"><img src="image/xchange-admin.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 6 screenshots"><img src="image/xchange-chat.png" alt="" loading="lazy"><span>+3</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Material Exchange Platform</h3>
+                        <span class="badge">Team</span>
+                    </div>
+                    <p>A platform for posting and exchanging materials, with product listings, user profiles, in-app chat, and an admin dashboard.</p>
+                    <ul class="tags"><li>Vue.js</li><li>NestJS</li><li>MongoDB</li></ul>
+                    <div class="project-links">
+                        <a href="https://34ee63c3.material-exchange-platform.pages.dev/home" target="_blank" rel="noopener" class="link">View live site ↗</a>
+                    </div>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/xchange-home.png" alt="Home page">
+                    <img src="image/xchange-product.png" alt="Product page">
+                    <img src="image/xchange-admin.png" alt="Admin dashboard">
+                    <img src="image/xchange-chat.png" alt="Chat">
+                    <img src="image/xchange-post.png" alt="Create post">
+                    <img src="image/xchange-profile.png" alt="User profile">
+                </div>
+            </article>
+
+            <!-- 4. Material Xchange Mobile App (HCI design) -->
+            <article class="project reveal" data-type="team">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open Material Xchange Mobile App screenshots">
+                        <img src="image/hci-cover.png" alt="DoOrt mobile app onboarding, login, and home screens" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View splash screen"><img src="image/hci-splash.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View onboarding screen"><img src="image/hci-onboarding.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 10 screenshots"><img src="image/hci-login.png" alt="" loading="lazy"><span>+7</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Material Xchange Mobile App</h3>
+                        <span class="badge">Team</span>
+                    </div>
+                    <p>A mobile app design for buying, selling, exchanging, and borrowing items, made for a Human-Computer Interaction course. I designed the splash, onboarding, login, register, and password recovery screens in Figma, then refined them through heuristic evaluation and user feedback.</p>
+                    <ul class="tags"><li>Figma</li><li>UI/UX Design</li><li>Prototyping</li><li>Usability Testing</li></ul>
+                    <div class="project-links">
+                        <a href="https://www.figma.com/design/GotPqbepvhDOPpfUAJPeWI/Xchange-Meterai-HCI-Mobile-Application?node-id=0-1" target="_blank" rel="noopener" class="link">View in Figma ↗</a>
+                    </div>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/hci-cover.png" alt="Onboarding, login, and home screens">
+                    <img src="image/hci-splash.png" alt="Splash screen">
+                    <img src="image/hci-onboarding.png" alt="Onboarding">
+                    <img src="image/hci-login.png" alt="Login">
+                    <img src="image/hci-home.png" alt="Home">
+                    <img src="image/hci-filters.png" alt="Search filters">
+                    <img src="image/hci-chat.png" alt="Chat">
+                    <img src="image/hci-notifications.png" alt="Notifications">
+                    <img src="image/hci-checkout.png" alt="Checkout">
+                    <img src="image/hci-delivery.png" alt="Delivery tracking">
+                </div>
+            </article>
+
+            <!-- 5. Organic E-Commerce -->
+            <article class="project reveal" data-type="team">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open Organic E-Commerce screenshots">
+                        <img src="image/ecommerce-home.png" alt="Organic E-Commerce home page" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View product page"><img src="image/ecommerce-product.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View admin panel"><img src="image/ecommerce-admin.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 7 screenshots"><img src="image/ecommerce-category.png" alt="" loading="lazy"><span>+4</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Organic E-Commerce</h3>
+                        <span class="badge">Team</span>
+                    </div>
+                    <p>An online store for Khmer organic food with categories, cart, order management, login, and an admin panel.</p>
+                    <ul class="tags"><li>Vue.js</li><li>NestJS</li><li>MySQL</li></ul>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/ecommerce-home.png" alt="Home page">
+                    <img src="image/ecommerce-product.png" alt="Product page">
+                    <img src="image/ecommerce-admin.png" alt="Admin panel">
+                    <img src="image/ecommerce-category.png" alt="Categories">
+                    <img src="image/ecommerce-orderList.png" alt="Order list">
+                    <img src="image/ecommerce-cart.png" alt="Cart">
+                    <img src="image/ecommerce-login.png" alt="Login">
+                </div>
+            </article>
+
+            <!-- 6. Library System -->
+            <article class="project reveal" data-type="team">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open Library System screenshots">
+                        <img src="image/Library-home.png" alt="Library System home page" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View dashboard"><img src="image/Library-dashboard.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View add book form"><img src="image/Library-addBook.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 5 screenshots"><img src="image/Library-editBook.png" alt="" loading="lazy"><span>+2</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Library System</h3>
+                        <span class="badge">Team</span>
+                    </div>
+                    <p>A library borrowing and book-tracking system with a dashboard and book management, designed from a UML model.</p>
+                    <ul class="tags"><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>UML</li></ul>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/Library-home.png" alt="Home page">
+                    <img src="image/Library-dashboard.png" alt="Dashboard">
+                    <img src="image/Library-addBook.png" alt="Add book">
+                    <img src="image/Library-editBook.png" alt="Edit book">
+                    <img src="image/Library-uml.png" alt="UML diagram">
+                </div>
+            </article>
+
+            <!-- 7. Online Bookstore -->
+            <article class="project reveal" data-type="individual">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open Online Bookstore screenshots">
+                        <img src="image/book-home.png" alt="Online Bookstore home page" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View wishlist"><img src="image/book-wishlist.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View cart"><img src="image/book-cart.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 6 screenshots"><img src="image/book-category.png" alt="" loading="lazy"><span>+3</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Online Bookstore</h3>
+                        <span class="badge badge-solo">Individual</span>
+                    </div>
+                    <p>An online bookstore with a shop page, product details, categories, a shopping cart, and a wishlist.</p>
+                    <ul class="tags"><li>Cart</li><li>Wishlist</li><li>Categories</li></ul>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/book-home.png" alt="Home page">
+                    <img src="image/book-wishlist.png" alt="Wishlist">
+                    <img src="image/book-cart.png" alt="Cart">
+                    <img src="image/book-category.png" alt="Categories">
+                    <img src="image/book-product.png" alt="Product details">
+                    <img src="image/book-shop.png" alt="Shop">
+                </div>
+            </article>
+
+            <!-- 8. NEARY Fashion — Women's Clothing Shop (Flutter) -->
+            <article class="project reveal" data-type="team">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open NEARY Fashion screenshots">
+                        <img src="image/neary-cover.png" alt="NEARY Fashion login, home, and outfit builder screens" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View home screen"><img src="image/neary-home.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View outfit builder"><img src="image/neary-outfit-builder.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 11 screenshots"><img src="image/neary-boutique-map.png" alt="" loading="lazy"><span>+8</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>NEARY Fashion</h3>
+                        <span class="badge">Team</span>
+                    </div>
+                    <p>A women's fashion shopping app. Users sign in with email, Google, Apple, or Facebook, then search collections and browse dresses, tops, skirts, and pants with a price filter. In the outfit builder they pick a top and a skirt, save the outfit, and see a preview of the full look on a model that they can send to the chat. The app also has a chat with the store assistant, a wishlist and cart, checkout with a shipping address, and a map of nearby boutiques in Phnom Penh where users can book a fitting or get directions.</p>
+                    <ul class="tags"><li>Flutter</li><li>Dart</li><li>Mobile App</li></ul>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/neary-cover.png" alt="Login, home, and outfit builder screens">
+                    <img src="image/neary-home.png" alt="Home with search, today's vibe, and promotions">
+                    <img src="image/neary-outfit-builder.png" alt="Outfit builder with a selected top and skirt">
+                    <img src="image/neary-boutique-map.png" alt="Nearby boutiques map in Phnom Penh">
+                    <img src="image/neary-outfit-preview.png" alt="Outfit preview on a model with Send to Chat">
+                    <img src="image/neary-dresses.png" alt="Dresses category">
+                    <img src="image/neary-skirts.png" alt="Skirts category">
+                    <img src="image/neary-filter.png" alt="Filter by price from $0 to $200">
+                    <img src="image/neary-chat.png" alt="Chat with the NEARY Fashion store assistant">
+                    <img src="image/neary-login.png" alt="Login with email or Google, Apple, Facebook">
+                    <img src="image/neary-checkout.png" alt="Checkout with shipping address">
+                </div>
+            </article>
+
+            <!-- 9. Airline System -->
+            <article class="project project-wide reveal" data-type="team">
+                <div class="project-media">
+                    <button class="project-main" type="button" data-index="0" aria-label="Open Airline System screenshots">
+                        <img src="image/airline-er.png" alt="Airline System ER diagram" loading="lazy">
+                    </button>
+                    <div class="project-thumbs">
+                        <button type="button" data-index="1" aria-label="View schema"><img src="image/airline-schema.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="2" aria-label="View SQL query"><img src="image/airline-query.png" alt="" loading="lazy"></button>
+                        <button type="button" data-index="3" class="more" aria-label="View all 5 screenshots"><img src="image/airline-passenger.png" alt="" loading="lazy"><span>+2</span></button>
+                    </div>
+                </div>
+
+                <div class="project-body">
+                    <div class="project-top">
+                        <h3>Airline System</h3>
+                        <span class="badge">Team</span>
+                    </div>
+                    <p>A relational database for managing flights, passengers, and tickets — from ER modelling and schema design to SQL queries.</p>
+                    <ul class="tags"><li>Database Design</li><li>ER Modelling</li><li>SQL</li></ul>
+                </div>
+
+                <div class="project-gallery" hidden>
+                    <img src="image/airline-er.png" alt="ER diagram">
+                    <img src="image/airline-schema.png" alt="Schema">
+                    <img src="image/airline-query.png" alt="SQL query">
+                    <img src="image/airline-passenger.png" alt="Passenger table">
+                    <img src="image/airline-table.png" alt="Tables">
+                </div>
+            </article>
+
         </div>
-
-        <!-- HIDDEN FULL GALLERY (ALL IMAGES) -->
-        <div class="project-gallery" style="display:none;">
-            <img src="image/xchange-home.png">
-            <img src="image/xchange-product.png">
-            <img src="image/xchange-admin.png">
-            <img src="image/xchange-chat.png">
-            <img src="image/xchange-post.png">
-            <img src="image/xchange-profile.png">
-        </div>
-
-        <!-- BUTTONS -->
-        <div class="project-buttons">
-            <a href="https://github.com/Th3ngSer/Material-Exchange-Platform.git"
-               target="_blank"
-               class="btn secondary">
-                View on GitHub
-            </a>
-
-            <button class="btn secondary" onclick="openProjectGallery(this)">
-                View More Screenshots
-            </button>
-        </div>
-
     </div>
-
-
-    <!-- 2. Organic E-Commerce -->
-    <div class="project">
-
-        <h3>Organic E-Commerce</h3>
-        <p>Vue.js + NestJS</p>
-        <p class="project-type team">Team Project</p>
-
-        <!-- MAIN IMAGE -->
-        <div class="project-main">
-            <img src="image/ecommerce-home.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- PREVIEW IMAGES (ONLY 2) -->
-        <div class="project-preview">
-            <img src="image/ecommerce-product.png" onclick="openLightbox(this)">
-            <img src="image/ecommerce-admin.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- HIDDEN FULL GALLERY (ALL IMAGES) -->
-        <div class="project-gallery" style="display:none;">
-            <img src="image/ecommerce-home.png">
-            <img src="image/ecommerce-product.png">
-            <img src="image/ecommerce-admin.png">
-            <img src="image/ecommerce-category.png">
-            <img src="image/ecommerce-orderList.png">
-            <img src="image/ecommerce-cart.png">
-            <img src="image/ecommerce-login.png">
-            <img src="image/ecommerce-product.png">
-        </div>
-
-        <div class="project-buttons">
-            <a href="https://github.com/tithyarita/Khmer-organic-food-project.git"
-               target="_blank"
-               class="btn secondary">
-                View on GitHub
-            </a>
-
-            <button class="btn secondary" onclick="openProjectGallery(this)">
-                View More Screenshots
-            </button>
-        </div>
-
-    </div>
-
-
-    <!-- 3. Library System -->
-    <div class="project">
-
-        <h3>Library System</h3>
-        <p>Java + Spring Boot</p>
-        <p class="project-type team">Team Project</p>
-        
-        <!-- MAIN IMAGE -->
-        <div class="project-main">
-            <img src="image/Library-home.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- PREVIEW IMAGES (ONLY 2) -->
-        <div class="project-preview">
-            <img src="image/Library-dashboard.png" onclick="openLightbox(this)">
-            <img src="image/Library-addBook.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- HIDDEN FULL GALLERY (ALL IMAGES) -->
-        <div class="project-gallery" style="display:none;">
-            <img src="image/Library-home.png">
-            <img src="image/Library-dashboard.png">
-            <img src="image/Library-addBook.png">
-            <img src="image/Library-editBook.png">
-            <img src="image/Library-uml.png">
-        </div>
-
-        <div class="project-buttons">
-            <a href="https://github.com/tithyarita/Project4-Library-Borrowing-and-Book-Tracking-System.git"
-               target="_blank"
-               class="btn secondary">
-                View on GitHub
-            </a>
-
-            <button class="btn secondary" onclick="openProjectGallery(this)">
-                View More Screenshots
-            </button>
-        </div>
-
-    </div>
-
-
-    <!-- 4. Online Bookstore -->
-    <div class="project">
-
-        <h3>Online Bookstore</h3>
-        <p>Cart, wishlist, and categories system</p>
-        <p class="project-type individual">Individual Project</p>
-
-        <!-- MAIN IMAGE -->
-        <div class="project-main">
-            <img src="image/book-home.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- PREVIEW IMAGES (ONLY 2) -->
-        <div class="project-preview">
-            <img src="image/book-wishlist.png" onclick="openLightbox(this)">
-            <img src="image/book-cart.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- HIDDEN FULL GALLERY (ALL IMAGES) -->
-        <div class="project-gallery" style="display:none;">
-            <img src="image/book-home.png">
-            <img src="image/book-wishlist.png">
-            <img src="image/book-cart.png">
-            <img src="image/book-category.png">
-            <img src="image/book-product.png">
-            <img src="image/book-shop.png">
-        </div>
-
-        <div class="project-buttons">
-            <button class="btn secondary" onclick="openProjectGallery(this)">
-                View More Screenshots
-            </button>
-        </div>
-
-    </div>
-
-
-    <!-- 5. Airline System -->
-    <div class="project">
-
-        <h3>Airline System</h3>
-        <p>Database system for flights and tickets</p>
-        <p class="project-type team">Team Project</p>
-
-        <!-- MAIN IMAGE -->
-        <div class="project-main">
-            <img src="image/airline-er.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- PREVIEW IMAGES (ONLY 2) -->
-        <div class="project-preview">
-            <img src="image/airline-schema.png" onclick="openLightbox(this)">
-            <img src="image/airline-query.png" onclick="openLightbox(this)">
-        </div>
-
-        <!-- HIDDEN FULL GALLERY (ALL IMAGES) -->
-        <div class="project-gallery" style="display:none;">
-            <img src="image/airline-er.png">
-            <img src="image/airline-schema.png">
-            <img src="image/airline-query.png">
-            <img src="image/airline-passenger.png">
-            <img src="image/airline-table.png">
-        </div>
-
-        <div class="project-buttons">
-            <button class="btn secondary" onclick="openProjectGallery(this)">
-                View More Screenshots
-            </button>
-        </div>
-
-    </div>
-
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-    <h2>Contact Me</h2>
+<section id="contact" class="section section-alt">
+    <div class="container">
+        <div class="contact-head reveal">
+            <p class="section-label">06 — Contact</p>
+            <h2>Let's build something <em>together.</em></h2>
+            <p>Open to internships, collaborations, and new opportunities. Feel free to reach out.</p>
+        </div>
 
-    <p>Email: guovhouysang@gmail.com</p>
-    <p>Phone: +855 76 855 5552</p>
-    <p>Location: Boeng Salang, Toul Kork, Phnom Penh, Cambodia</p>
-
-    <p>
-        GitHub:
-        <a href="https://github.com/houysang" target="_blank">
-            github.com/houysang
-        </a>
-    </p>
+        <ul class="contact-grid">
+            <li class="reveal">
+                <a href="mailto:guovhouysang@gmail.com" class="contact-card">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">guovhouysang@gmail.com</span>
+                </a>
+            </li>
+            <li class="reveal">
+                <a href="tel:+855768555552" class="contact-card">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value">+855 76 855 5552</span>
+                </a>
+            </li>
+            <li class="reveal">
+                <a href="https://github.com/houysang" target="_blank" rel="noopener" class="contact-card">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>
+                    <span class="contact-label">GitHub</span>
+                    <span class="contact-value">github.com/houysang</span>
+                </a>
+            </li>
+            <li class="reveal">
+                <div class="contact-card">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="contact-label">Location</span>
+                    <span class="contact-value">Toul Kork, Phnom Penh</span>
+                </div>
+            </li>
+        </ul>
+    </div>
 </section>
 
-<footer>
-    <p>© 2026 GUOV Houysang. All Rights Reserved.</p>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-row">
+        <p>© 2026 GUOV Houysang. All rights reserved.</p>
+        <a href="#hero">Back to top ↑</a>
+    </div>
 </footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Project screenshots" hidden>
+    <button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">‹</button>
+    <figure>
+        <img id="lightbox-img" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Next image">›</button>
+</div>
 
 <script src="script.js"></script>
 </body>
