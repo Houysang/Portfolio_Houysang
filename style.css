@@ -436,6 +436,7 @@ em {
     gap: 16px;
 }
 .skills-card-wide { grid-column: 1 / -1; }
+.skills-card-half { grid-column: span 2; }
 
 .skills-card {
     padding: 28px 24px;
@@ -829,6 +830,7 @@ a.contact-card:hover { border-color: var(--text); transform: translateY(-3px); }
 @media (max-width: 480px) {
     .skills-grid,
     .contact-grid { grid-template-columns: 1fr; }
+    .skills-card-half { grid-column: auto; }
     .stats { gap: 8px; }
     .hero-actions .btn { flex: 1; justify-content: center; }
 }
